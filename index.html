@@ -87,10 +87,10 @@ section{position:relative}
 .bg .holo{--hb:30px}
 .bg .tp.t2{width:100vmax;height:100vmax;right:-64vmax;top:62vh}
 .holo{position:absolute;inset:0;pointer-events:none;opacity:var(--holo-o)}
-.holo .hl{position:absolute;inset:0;filter:blur(var(--hb,22px)) saturate(1.25);transform-origin:var(--ox,50%) var(--oy,50%);will-change:transform}
-.holo .hl svg{width:100%;height:100%;overflow:visible}
-.holo path{fill:none;stroke-linecap:round}
-.holo .hg path{stroke:#4add82}.holo .hc path{stroke:#39c6e8}.holo .hp path{stroke:#fa699e}
+.holo .hl{position:absolute;inset:0;container-type:size;transform-origin:var(--ox,50%) var(--oy,50%);will-change:transform}
+/* the canvas covers the 200-unit drawing plus a margin all round, centred like an SVG "slice" */
+.holo canvas{position:absolute;left:50%;top:50%;width:calc(2 * max(100cqw, 100cqh));height:calc(2 * max(100cqw, 100cqh));translate:-50% -50%}
+.holo .hl:not(.cv){filter:blur(var(--hb,22px)) saturate(1.25)}
 [data-theme="dark"] .holo .hl{mix-blend-mode:screen}
 .off .holo .hl,.off .lava i{animation-play-state:paused}
 .holo .hg{animation:flowA 23s ease-in-out infinite}
@@ -316,11 +316,11 @@ section{position:relative}
 .stage{background:#0e0b0c;color:#fff;padding:150px 0 130px;text-align:center;overflow:hidden;isolation:isolate}
 /* music: soft blobs of colour float around like a lava lamp */
 .lava{position:absolute;inset:0;z-index:-1;overflow:hidden;opacity:.6}
-.lava i{position:absolute;width:44vmax;height:44vmax;border-radius:43% 57% 61% 39%/45% 41% 59% 55%;filter:blur(70px);mix-blend-mode:screen;will-change:transform;animation:lava 28s ease-in-out infinite alternate}
-.lava i:nth-child(1){background:#4add82;left:-12%;top:-25%}
-.lava i:nth-child(2){background:#fa699e;right:-14%;top:5%;animation-duration:33s;animation-delay:-9s}
-.lava i:nth-child(3){background:#39c6e8;left:25%;bottom:-35%;animation-duration:39s;animation-delay:-17s}
-.lava i:nth-child(4){background:#ff9fc7;left:-10%;bottom:-20%;width:30vmax;height:30vmax;animation-duration:25s;animation-delay:-4s}
+.lava i{position:absolute;width:66vmax;height:66vmax;margin:-11vmax;background:radial-gradient(closest-side,var(--c) 15%,transparent);mix-blend-mode:screen;will-change:transform;animation:lava 28s ease-in-out infinite alternate}
+.lava i:nth-child(1){--c:#4add82;left:-12%;top:-25%}
+.lava i:nth-child(2){--c:#fa699e;right:-14%;top:5%;animation-duration:33s;animation-delay:-9s}
+.lava i:nth-child(3){--c:#39c6e8;left:25%;bottom:-35%;animation-duration:39s;animation-delay:-17s}
+.lava i:nth-child(4){--c:#ff9fc7;left:-10%;bottom:-20%;width:45vmax;height:45vmax;margin:-7.5vmax;animation-duration:25s;animation-delay:-4s}
 @keyframes lava{0%{transform:translate(0,0) rotate(0) scale(1)}50%{transform:translate(22%,14%) rotate(140deg) scale(1.2)}100%{transform:translate(-8%,26%) rotate(260deg) scale(.9)}}
 .stage .yr{font-size:13px;font-weight:500;color:#ff9fc7;letter-spacing:.02em}
 .artist{font-size:clamp(34px,8.6vw,124px);font-weight:600;letter-spacing:-.07em;line-height:.95;margin:16px 0 6px;white-space:nowrap}
@@ -454,9 +454,9 @@ section{position:relative}
 .wipe>*{position:absolute;inset:-2vh 0;transform:translateY(110%)}
 .wipe .c1{background:#4add82}.wipe .c2{background:#39c6e8}
 .wipe .wm{background:#fa699e;display:grid;place-items:center;overflow:hidden}
-.wm .bl{position:absolute;width:75vmax;height:75vmax;border-radius:50%;filter:blur(70px);opacity:.9}
-.wm .b1{background:#4add82;left:-30vmax;top:-30vmax}.wm .b2{background:#39c6e8;right:-35vmax;top:-25vmax}
-.wm .b3{background:#ff9fc7;left:-20vmax;bottom:-40vmax}.wm .b4{background:#ffe7f0;right:-30vmax;bottom:-45vmax;opacity:.6}
+.wm .bl{position:absolute;width:97vmax;height:97vmax;margin:-11vmax;background:radial-gradient(closest-side,var(--c) 45%,transparent);opacity:.9}
+.wm .b1{--c:#4add82;left:-30vmax;top:-30vmax}.wm .b2{--c:#39c6e8;right:-35vmax;top:-25vmax}
+.wm .b3{--c:#ff9fc7;left:-20vmax;bottom:-40vmax}.wm .b4{--c:#ffe7f0;right:-30vmax;bottom:-45vmax;opacity:.6}
 .wipe.on .bl{animation:drift 2.4s cubic-bezier(.45,0,.2,1) infinite alternate}
 .wipe.on .b2{animation-delay:-.6s;animation-direction:alternate-reverse}.wipe.on .b3{animation-delay:-1.2s}.wipe.on .b4{animation-delay:-1.8s;animation-direction:alternate-reverse}
 @keyframes drift{to{transform:translate(18vmax,14vmax) scale(1.25)}}
@@ -854,25 +854,28 @@ section{position:relative}
   const goClients = () => scrollToY(fly.getBoundingClientRect().top + scrollY - 20);
 
   // holographic bands: a few wobbly contour rings drawn three times (green, cyan, pink), slightly offset, then blurred
-  const NS = 'http://www.w3.org/2000/svg';
   const loop = (cx, cy, r, ph) => { let d = '';
     for (let k = 0; k <= 72; k++) { const a = k / 72 * Math.PI * 2, rr = r * (1 + .1 * Math.sin(3 * a + ph) + .06 * Math.sin(5 * a - ph * 1.7) + .03 * Math.sin(8 * a + ph * .6));
       d += (k ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(1) + ',' + (cy + rr * Math.sin(a)).toFixed(1); }
     return d + 'Z'; };
-  const holo = (n, seed, cx, cy) => { const box = document.createElement('div'); box.className = 'holo'; box.setAttribute('aria-hidden', 'true');
+  // rings are drawn once into a 512px canvas covering units -100..300, with the blur baked in, so moving them costs no live filter
+  const bakes = 'filter' in CanvasRenderingContext2D.prototype, CV = 512, K = CV / 400;
+  const holo = (host, n, seed, cx, cy) => { const box = document.createElement('div'); box.className = 'holo'; box.setAttribute('aria-hidden', 'true');
     box.style.setProperty('--ox', cx / 2 + '%'); box.style.setProperty('--oy', cy / 2 + '%');
-    [['hg', 0, 0, 1], ['hc', 4, 3, .5], ['hp', -4, -3, .6]].forEach(([c, dx, dy, w]) => { const layer = document.createElement('div'); layer.className = 'hl ' + c;
-      const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 200 200'); svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
-      for (let i = 0; i < n; i++) { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', loop(cx + dx, cy + dy, 34 + i * 30, seed + i * .5));
-        p.setAttribute('stroke-width', ((i % 2 ? 6 : 12) * w).toFixed(1)); svg.append(p); }
-      layer.append(svg); box.append(layer); });
-    return box; };
+    const layers = [['hg', '#4add82', 0, 0, 1], ['hc', '#39c6e8', 4, 3, .5], ['hp', '#fa699e', -4, -3, .6]].map(([c, col, dx, dy, w]) => {
+      const layer = document.createElement('div'); layer.className = 'hl ' + c + (bakes ? ' cv' : '');
+      const cv = document.createElement('canvas'); cv.width = cv.height = CV; layer.append(cv); box.append(layer); return [cv, col, dx, dy, w]; });
+    host.prepend(box);
+    const side = Math.max(box.offsetWidth, box.offsetHeight) || innerWidth, hb = parseFloat(getComputedStyle(box).getPropertyValue('--hb')) || 22;
+    layers.forEach(([cv, col, dx, dy, w]) => { const g = cv.getContext('2d');
+      if (bakes) g.filter = `blur(${(hb * 400 / (2 * side) * K).toFixed(2)}px) saturate(1.25)`;
+      g.setTransform(K, 0, 0, K, 100 * K, 100 * K); g.strokeStyle = col; g.lineCap = 'round';
+      for (let i = 0; i < n; i++) { g.lineWidth = (i % 2 ? 6 : 12) * w; g.stroke(new Path2D(loop(cx + dx, cy + dy, 34 + i * 30, seed + i * .5))); } }); };
   const spots = [[200, 0], [0, 200], [200, 200], [0, 0]];
   $$('[data-holo]').forEach((el, i) => { const n = +el.dataset.holo;
     const [cx, cy] = el.matches('.tp,.me') ? [100, 100] : spots[i % spots.length];
-    const svg = holo(n, i * 1.9 + .3, cx, cy);
-    if (el.matches('.tp,.me')) el.prepend(svg);
-    else { const c = document.createElement('div'); c.className = 'clip'; c.style.zIndex = -1; c.append(svg); el.prepend(c); } });
+    if (el.matches('.tp,.me')) holo(el, n, i * 1.9 + .3, cx, cy);
+    else { const c = document.createElement('div'); c.className = 'clip'; c.style.zIndex = -1; el.prepend(c); holo(c, n, i * 1.9 + .3, cx, cy); } });
 
   // journey: the line draws down the timeline; each job lights up as the line reaches it
   const jobsEl = $('#jobs'), jobs = $$('.job', jobsEl), trail = $$('.trail path', jobsEl);
