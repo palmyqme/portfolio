@@ -313,7 +313,15 @@ section{position:relative}
 .pipe span{display:block;font-size:12px;color:var(--ink-2);margin-top:2px}
 
 /* music: a dark stage in both themes */
-.stage{background:#0e0b0c;color:#fff;padding:150px 0 130px;text-align:center;overflow:hidden;isolation:isolate}
+.stage{background:#0e0b0c;color:#fff;text-align:center;overflow:hidden}
+.fr{position:relative;isolation:isolate;padding:150px 0 130px}
+/* wide screens: the section pins and the dark frame grows from a small card to the full screen */
+.pinok .stage{height:250vh;background:none;overflow:visible}
+.pinok .fr{position:sticky;top:0;height:100vh;padding:0;display:grid;align-content:center;background:#0e0b0c;overflow:hidden;
+  clip-path:inset(calc((1 - var(--x,1)) * 26%) calc((1 - var(--x,1)) * 30%) round calc((1 - var(--x,1)) * 48px))}
+.pinok .facts{margin-top:56px}
+.pinok .artist .ch:nth-child(-n+5){translate:calc((1 - var(--x,1)) * -16vw) 0}
+.pinok .artist .ch:nth-child(n+7),.pinok .artist .eq{translate:calc((1 - var(--x,1)) * 16vw) 0}
 /* music: soft blobs of colour float around like a lava lamp */
 .lava{position:absolute;inset:0;z-index:-1;overflow:hidden;opacity:.6}
 .lava i{position:absolute;width:66vmax;height:66vmax;margin:-11vmax;background:radial-gradient(closest-side,var(--c) 15%,transparent);mix-blend-mode:screen;will-change:transform;animation:lava 28s ease-in-out infinite alternate}
@@ -324,8 +332,21 @@ section{position:relative}
 @keyframes lava{0%{transform:translate(0,0) rotate(0) scale(1)}50%{transform:translate(22%,14%) rotate(140deg) scale(1.2)}100%{transform:translate(-8%,26%) rotate(260deg) scale(.9)}}
 .stage .yr{font-size:13px;font-weight:500;color:#ff9fc7;letter-spacing:.02em}
 .artist{font-size:clamp(34px,8.6vw,124px);font-weight:600;letter-spacing:-.07em;line-height:.95;margin:16px 0 6px;white-space:nowrap}
-.artist .ch{display:inline-block;transition:transform 1s var(--ease),opacity 1s;transition-delay:calc(var(--i) * 45ms)}
-.js .artist:not(.in) .ch{transform:translateY(60%);opacity:0}
+.artist .ch{display:inline-block;position:relative}
+/* name: the outline draws in letter by letter, then colour fills it (scroll-driven when pinned, timed otherwise) */
+@property --x{syntax:'<number>';inherits:true;initial-value:0}
+.js:not(.pinok) .artist{transition:--x 2.8s cubic-bezier(.3,.7,.2,1)}
+.js:not(.pinok) .artist.in{--x:1}
+.js .artist .ch{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.9);
+  clip-path:inset(-.15em calc(100% - clamp(0%, (var(--x) * 3 - var(--i) * .17) * 115%, 115%)) -.15em -.15em)}
+.js .artist .ch::after{content:attr(data-c);position:absolute;inset:0;-webkit-text-stroke:0;color:transparent;
+  background:radial-gradient(circle at 18% 35%,#4add82,transparent 38%),radial-gradient(circle at 78% 60%,#fa699e,transparent 42%),radial-gradient(circle at 48% 85%,#39c6e8,transparent 36%),#ff9fc7;
+  background-attachment:fixed;-webkit-background-clip:text;background-clip:text;
+  clip-path:inset(-.15em calc(100% - clamp(0%, ((var(--x) - .5) * 4 - var(--i) * .12) * 115%, 115%)) -.15em -.15em)}
+/* numbers roll like a slot machine to their value */
+.sl{display:inline-block;height:1.1em;overflow:hidden;vertical-align:top}
+.sl>span{display:block;transition:transform 1.8s cubic-bezier(.2,.8,.2,1) calc(var(--j) * 120ms)}
+.facts .in .sl>span{transform:translateY(calc(var(--n) * -1.1em))}
 .eq{display:inline-flex;gap:.06em;align-items:flex-end;height:.55em;margin-left:.12em;vertical-align:baseline}
 .eq i{width:.07em;height:100%;transform-origin:bottom;border-radius:3px;background:var(--c);animation:eq 1.1s ease-in-out infinite}
 .eq i:nth-child(1){--c:var(--p)}.eq i:nth-child(2){--c:var(--p2);animation-delay:-.3s}.eq i:nth-child(3){--c:var(--p);animation-delay:-.6s}.eq i:nth-child(4){--c:var(--g);animation-delay:-.15s}
@@ -340,7 +361,16 @@ section{position:relative}
 .facts dd{font-size:13px;color:rgba(255,255,255,.7);margin-top:6px}
 
 /* contact */
-.cta-s{padding:130px 0 60px}
+.cta-s{padding:130px 0 60px;position:relative;isolation:isolate;overflow:hidden}
+/* topographic contour lines: drawn once, the whole layer turns very slowly (one composited transform, no repaint) */
+.topo{position:absolute;left:-15%;top:-15%;width:130%;height:130%;z-index:-1;pointer-events:none;color:var(--ink);opacity:.07;will-change:transform;animation:topo 120s ease-in-out infinite alternate}
+.topo path{fill:none;stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke}
+.jx>.topo,.fr>.topo{color:#fff;opacity:.09}
+.off>.topo,.off .fr>.topo{animation-play-state:paused}
+@keyframes topo{to{transform:rotate(7deg) scale(1.05)}}
+/* music: the photo sits behind the name, lit by the lava, and settles as the frame opens */
+.qme{position:absolute;left:50%;bottom:0;height:min(100%,900px);width:auto;translate:-50% 0;z-index:-1;opacity:.45;mix-blend-mode:screen;
+  -webkit-mask-image:radial-gradient(50% 55% at 50% 42%,#000 35%,transparent);mask-image:radial-gradient(50% 55% at 50% 42%,#000 35%,transparent);scale:calc(1.15 - var(--x,1) * .15);transform-origin:50% 100%}
 .ct{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:center}
 .status{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--ink-2)}
 .status b{color:var(--ink);font-weight:600}
@@ -466,7 +496,7 @@ section{position:relative}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .bg i,.bg .tp{transform:none!important}
-  .holo .hl,.lava i{animation:none}
+  .holo .hl,.lava i,.topo{animation:none}
   .grain{animation:none}
 }
 </style>
@@ -495,7 +525,7 @@ section{position:relative}
 
 <div class="loader" aria-hidden="true"><b>palmy<i>.</i></b></div>
 <div class="wipe" aria-hidden="true"><i class="c1"></i><i class="c2"></i><div class="wm"><i class="bl b1"></i><i class="bl b2"></i><i class="bl b3"></i><i class="bl b4"></i><b><span>p</span><span>a</span><span>l</span><span>m</span><span>y</span><span>.</span></b></div></div>
-<div class="bg" aria-hidden="true"><i class="a" data-par="0.12"></i><i class="b" data-par="-0.07"></i><i class="c" data-par="0.18"></i>
+<div class="bg" aria-hidden="true" data-topo="16"><i class="a" data-par="0.12"></i><i class="b" data-par="-0.07"></i><i class="c" data-par="0.18"></i>
   <div class="tp t1" data-par="0.05" data-holo="2"></div><div class="tp t2" data-par="-0.1" data-holo="2"></div></div>
 <div class="edge" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
@@ -583,7 +613,7 @@ section{position:relative}
   </div>
 </section>
 
-<section class="jx" id="journey" aria-labelledby="journey-h" data-holo="2">
+<section class="jx" id="journey" aria-labelledby="journey-h" data-holo="2" data-topo="12">
   <div class="wrap">
     <h2 class="jx-h" id="journey-h" data-rv>Where I've worked</h2>
     <ol class="jobs" id="jobs">
@@ -675,20 +705,20 @@ section{position:relative}
 <section class="ai" id="ai" aria-labelledby="ai-h">
   <div class="wrap">
     <span class="tag" id="ai-h" data-rv>AI at work</span>
-    <p class="fill" id="fill">I use Claude at every step of the BA job. <mark>I review everything it produces.</mark></p>
-    <h3 class="pipe-h" data-rv>My BA toolkit, built on Claude</h3>
+    <p class="fill" id="fill">I use AI to speed up the slow parts of BA work. <mark>The thinking and the decisions stay with me.</mark></p>
+    <h3 class="pipe-h" data-rv>My BA toolkit, built on AI</h3>
     <dl class="kit aik">
-      <div data-rv><dt>Clarify</dt><dd><p>Claude summarises design flows, API specs and meeting notes. Meeting notes become a MOM document.</p></dd></div>
-      <div data-rv><dt>Show</dt><dd><p>I build mockups with Claude, so the client sees the screens before development starts.</p></dd></div>
-      <div data-rv><dt>Specify</dt><dd><p>My own Claude skills write user stories for the API and the front end, split work into features, and check UIUX tickets before they go to design.</p></dd></div>
-      <div data-rv><dt>Test</dt><dd><p>Claude runs the API calls from my curl steps and posts the results on the Azure DevOps ticket. Python checks point data in Excel.</p></dd></div>
-      <div data-rv><dt>Tools</dt><dd><p>An internal tool I built on the Claude Agent SDK publishes work items to Azure DevOps.</p><p class="chips"><span>Claude</span><span>Claude Code</span><span>Agent SDK</span><span>MCP</span><span>Azure DevOps</span><span>Python</span></p></dd></div>
+      <div data-rv><dt>Clarify</dt><dd><p>AI summarises design flows, API specs and meeting notes. Meeting notes become a MOM document.</p></dd></div>
+      <div data-rv><dt>Show</dt><dd><p>I build mockups with AI, so the client sees the screens before development starts.</p></dd></div>
+      <div data-rv><dt>Specify</dt><dd><p>My own AI skills write user stories for the API and the front end, split work into features, and check UIUX tickets before they go to design.</p></dd></div>
+      <div data-rv><dt>Test</dt><dd><p>AI runs the API calls from my curl steps and posts the results on the Azure DevOps ticket. Python checks point data in Excel.</p></dd></div>
+      <div data-rv><dt>Tools</dt><dd><p>An internal tool I built on an AI agent SDK publishes work items to Azure DevOps.</p><p class="chips"><span>Claude</span><span>Claude Code</span><span>Agent SDK</span><span>MCP</span><span>Azure DevOps</span><span>Python</span></p></dd></div>
     </dl>
     <h3 class="pipe-h" data-rv>How I make short videos</h3>
     <p class="pipe-s" data-rv>Shorts and lyric clips, made with AI tools</p>
     <ol class="pipe" id="pipe">
       <li style="--i:0"><b>Idea</b><span>a "have you ever wondered" topic</span></li>
-      <li style="--i:1"><b>Script</b><span>drafted with Claude</span></li>
+      <li style="--i:1"><b>Script</b><span>drafted with AI</span></li>
       <li style="--i:2"><b>Visuals</b><span>real images, own footage</span></li>
       <li style="--i:3"><b>Transcribe</b><span>Whisper, timed words</span></li>
       <li style="--i:4"><b>Compose</b><span>HyperFrames, kinetic text</span></li>
@@ -698,7 +728,9 @@ section{position:relative}
 </section>
 
 <section class="stage" id="off-the-clock" aria-labelledby="music-h">
+ <div class="fr" data-topo="12">
   <div class="lava" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <img class="qme" src="PIC/qme.webp" alt="" width="534" height="800" loading="lazy" decoding="async"/>
   <div class="wrap">
     <p class="yr" data-rv>Outside work</p>
     <h2 class="artist" id="music-h" aria-label="PALMY QME">PALMY QME<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></h2>
@@ -713,13 +745,14 @@ section{position:relative}
       <div data-rv><dt class="num" data-v="20K+">20K+</dt><dd>TikTok followers · ~10M hashtag views</dd></div>
     </dl>
   </div>
+ </div>
 </section>
 
 <section class="end" aria-label="Clear specs, shipped">
   <div><p>Clear.</p><p>Specs.</p><p>Shipped.</p></div>
 </section>
 
-<section class="cta-s" id="contact" aria-labelledby="contact-h">
+<section class="cta-s" id="contact" aria-labelledby="contact-h" data-topo="10">
   <div class="wrap ct">
     <div data-rv>
       <p class="status" id="status"><span class="dot" aria-hidden="true"></span>Exploring <b>AI · BA · PM</b> · Bangkok · <b id="mo">December 2026</b></p>
@@ -818,8 +851,12 @@ section{position:relative}
     [...h.childNodes].forEach(n => {
       if (n.nodeType !== 3) { if (n.tagName === 'B') n.innerHTML = `<span class="ch" style="--i:${i++}">${n.textContent}</span>`; return; }
       const f = document.createDocumentFragment();
-      [...n.textContent].forEach(c => { const s = document.createElement('span'); s.className = 'ch'; s.style.setProperty('--i', i++); s.textContent = c === ' ' ? ' ' : c; f.append(s); });
+      [...n.textContent].forEach(c => { const s = document.createElement('span'); s.className = 'ch'; s.style.setProperty('--i', i++); s.textContent = s.dataset.c = c === ' ' ? ' ' : c; f.append(s); });
       n.replaceWith(f); }); });
+
+  // music numbers: each digit is a reel of 0-9 twice, stopping on the real digit
+  $$('.facts dt').forEach(dt => { const v = dt.dataset.v; let j = 0; dt.setAttribute('aria-label', v);
+    dt.innerHTML = [...v].map(c => /\d/.test(c) ? `<span class="sl" aria-hidden="true"><span style="--n:${+c + 10};--j:${j++}">${'01234567890123456789'.split('').join('<br>')}</span></span>` : `<span aria-hidden="true">${c}</span>`).join(''); });
 
   // AI line: split into words for the scroll reveal
   const words = [], fillEl = $('#fill');
@@ -893,6 +930,17 @@ section{position:relative}
     $('#stats').classList.toggle('roll', p > .1);
     statEls.forEach((st, i) => st.classList.toggle('on', p > .1 + i * .18)); };
 
+  // contour rings around an off-centre point, like a topographic map
+  $$('[data-topo]').forEach((el, i) => { const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 200 200'); svg.setAttribute('preserveAspectRatio', 'xMidYMid slice'); svg.setAttribute('class', 'topo'); svg.setAttribute('aria-hidden', 'true');
+    const cx = 70 + (i * 37) % 60, cy = 80 + (i * 23) % 40;
+    for (let k = 0; k < +el.dataset.topo; k++) { const pth = document.createElementNS('http://www.w3.org/2000/svg', 'path'); pth.setAttribute('d', loop(cx, cy, 8 + k * 11, i * 1.7 + k * .45)); svg.append(pth); }
+    el.prepend(svg); });
+
+  // music: the frame grows over the first 60% of the pinned scroll
+  const stageEl = $('.stage');
+  const musicPin = () => { if (pinOn) stageEl.style.setProperty('--x', ease(clamp(prog(stageEl) / .6)).toFixed(3)); };
+
   // closing words sharpen one after another
   const closing = () => { if (!pinOn) return; const p = prog(end); endP.forEach((el, i) => el.style.setProperty('--q', ease(clamp((p - i * .22) / .25)).toFixed(3))); };
 
@@ -904,11 +952,11 @@ section{position:relative}
   addEventListener('resize', setPin); setPin();
   if (reduce) { brief(); jobs.forEach(j => j.classList.add('lit')); }
   if (!reduce) { let queued = false;
-    const tickAll = () => { queued = false; par(); drawTrail(); storyPin(); closing(); fillWords(); };
+    const tickAll = () => { queued = false; par(); drawTrail(); storyPin(); musicPin(); closing(); fillWords(); };
     const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(tickAll); } };
     addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); addEventListener('load', onScroll); onScroll(); }
   { const offIo = new IntersectionObserver(es => es.forEach(en => en.target.classList.toggle('off', !en.isIntersecting)));
-    $$('[data-holo], .stage').forEach(el => offIo.observe(el)); }
+    $$('[data-holo], .stage, [data-topo]').forEach(el => offIo.observe(el)); }
 
 
   // pointer: hero glow follows a little; the photo tilts toward the cursor
