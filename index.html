@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Palmy · Akarasiri Chaowana</title>
 <meta name="description" content="Akarasiri Chaowana (Palmy) — business analyst at Buzzebees, Bangkok. Requirements, user stories, flows, API specs and UAT for loyalty platforms." />
 <meta property="og:title" content="Palmy · Akarasiri Chaowana" />
-<meta property="og:description" content="business analyst at buzzebees, bangkok. bridging business and tech." />
+<meta property="og:description" content="Business Analyst at Buzzebees, Bangkok. Requirements, user stories, API specs and UAT for loyalty platforms." />
 <meta property="og:image" content="https://palmyqme.github.io/portfolio/PIC/og-cover.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:url" content="https://palmyqme.github.io/portfolio/" />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="theme-color" content="#1b1420" />
+<meta name="theme-color" content="#fff6ef" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -28,7 +28,6 @@
   --pink-ink:#b3245f;
   --glass:rgba(255,255,255,.42); --glass-2:rgba(255,255,255,.62);
   --glass-edge:rgba(255,255,255,.95); --glass-shadow:0 12px 40px rgba(120,60,90,.12);
-  --blob-a:rgba(224,103,156,.22); --blob-b:rgba(153,194,255,.24); --blob-c:rgba(224,103,156,.14);
   --r-m:20px; --r-l:28px; --r-xl:36px;
   --wrap:1160px; --pad:clamp(16px,4vw,40px);
   --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -42,7 +41,6 @@
   --line:rgba(255,239,227,.1); --pink-ink:#ff9cc8;
   --glass:rgba(255,255,255,.06); --glass-2:rgba(255,255,255,.1);
   --glass-edge:rgba(255,255,255,.22); --glass-shadow:0 12px 40px rgba(0,0,0,.45);
-  --blob-a:rgba(224,103,156,.14); --blob-b:rgba(153,194,255,.1); --blob-c:rgba(224,103,156,.08);
   color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -59,32 +57,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .skip:focus{top:16px}
 :focus-visible{outline:2px solid var(--pink-ink);outline-offset:3px;border-radius:8px}
 
-/* wallpaper (parallax) */
-.wallpaper{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
-.blob{position:absolute;will-change:transform;contain:strict}
-/* soft edge baked into the gradient: no blur filter, transform-only motion (GPU, no repaint) */
-.blob i{display:block;width:100%;height:100%;border-radius:50%;animation:morph 18s ease-in-out infinite;will-change:transform}
-.blob.a{width:56vw;height:56vw;left:-15vw;top:-17vw}.blob.a i{background:radial-gradient(closest-side,var(--blob-a),transparent)}
-.blob.b{width:50vw;height:50vw;right:-13vw;top:25vh}.blob.b i{background:radial-gradient(closest-side,var(--blob-b),transparent);animation-delay:-6s}
-.blob.c{width:44vw;height:44vw;left:17vw;top:113vh}.blob.c i{background:radial-gradient(closest-side,var(--blob-c),transparent);animation-delay:-11s}
-.blob.d{width:48vw;height:48vw;right:-9vw;top:200vh}.blob.d i{background:radial-gradient(closest-side,var(--blob-a),transparent);animation-delay:-3s}
-@keyframes morph{0%,100%{transform:rotate(0) scale(1,.92)}50%{transform:rotate(25deg) scale(1.08,1)}}
-.dots-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;
-  background-image:radial-gradient(var(--line) 1.4px,transparent 1.6px);background-size:28px 28px;
-  mask-image:linear-gradient(#000,transparent 75%);will-change:transform}
-
-/* liquid glass */
-.glass{position:relative;background:var(--glass);border-radius:var(--r-l);isolation:isolate;
-  -webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);
-  box-shadow:var(--glass-shadow),inset 0 1px 0 var(--glass-edge),inset 0 0 0 1px rgba(255,255,255,.18)}
-.lg-refract .topbar.liquid,.lg-refract .dock.liquid{-webkit-backdrop-filter:url(#liquid) blur(8px) saturate(180%);backdrop-filter:url(#liquid) blur(8px) saturate(180%)}
-.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
-  background:radial-gradient(260px circle at var(--mx,30%) var(--my,0%),rgba(255,255,255,.55),transparent 60%);opacity:.7}
-:root[data-theme="dark"] .glass::before{background:radial-gradient(260px circle at var(--mx,30%) var(--my,0%),rgba(255,255,255,.14),transparent 60%)}
-.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1px;
-  background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(255,255,255,.1) 40%,rgba(255,255,255,0) 60%,rgba(255,255,255,.5));
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-:root[data-theme="dark"] .glass::after{background:linear-gradient(135deg,rgba(255,255,255,.4),rgba(255,255,255,.04) 40%,rgba(255,255,255,0) 60%,rgba(255,255,255,.2))}
+/* surfaces: solid cards; only the fixed bars blur what scrolls under them */
+.glass{position:relative;background:var(--bg-2);border-radius:var(--r-l);box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(43,29,40,.04)}
+.topbar.glass,.dock.glass{background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 
 /* layout + section heads */
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
@@ -106,8 +81,6 @@ h2{font-size:clamp(28px,4vw,46px);font-weight:700;letter-spacing:-.035em;line-he
 .artifact .tx{flex:1 1 0;min-width:0}
 .artifact .tx b{color:var(--ink);font-weight:600}
 .artifact .ok{color:var(--pink-ink);font-weight:600}
-.artifact .cursor{display:inline-block;width:7px;height:1em;vertical-align:-2px;background:var(--pink);margin-left:2px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
 
 /* top bar */
 .topbar{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;width:min(var(--wrap),calc(100% - 24px));
@@ -129,21 +102,17 @@ h2{font-size:clamp(28px,4vw,46px);font-weight:700;letter-spacing:-.035em;line-he
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,64px);align-items:center}
 .hero-grid>*{min-width:0}
 .hello{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:999px;font-size:14px;font-weight:500}
-.wave{display:inline-block;transform-origin:70% 70%;animation:wave 2.6s ease-in-out infinite}
-@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(14deg)}20%,40%{transform:rotate(-8deg)}}
-.status-dot{width:8px;height:8px;border-radius:50%;background:#3fbf7f;animation:ping 2.2s infinite;display:inline-block}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(63,191,127,.5)}80%,100%{box-shadow:0 0 0 8px transparent}}
+.status-dot{width:8px;height:8px;border-radius:50%;background:#3fbf7f;display:inline-block}
 .hero h1{font-size:clamp(52px,7.4vw,108px);font-weight:800;letter-spacing:-.06em;line-height:.9;margin:22px 0 22px}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
-.hero h1 .ln>span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--ease)}
-.ready .hero h1 .ln>span{transform:none}
+.hero h1 .ln>span{display:inline-block;transition:transform 1s var(--ease)}
+.h-wait .hero h1 .ln>span{transform:translateY(105%)}
 .hero h1 .ln:nth-child(2)>span{transition-delay:.12s}
-.hero h1 .dot{color:var(--pink);display:inline-block;animation:bob 3s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-.08em)}}
+.hero h1 .dot{color:var(--pink)}
 .hero h1 .hl{position:relative;z-index:0}
 .hero h1 .hl::after{content:"";position:absolute;left:-.04em;right:-.04em;bottom:.08em;height:.28em;z-index:-1;border-radius:.1em;
-  background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform .9s .6s var(--ease)}
-.ready .hero h1 .hl::after{transform:scaleX(1)}
+  background:var(--yellow);transform-origin:left;transition:transform .9s .6s var(--ease)}
+.h-wait .hero h1 .hl::after{transform:scaleX(0)}
 .bio{font-size:clamp(17px,1.6vw,19px);color:var(--ink-2);max-width:36ch;line-height:1.55}
 .bio b{color:var(--ink);font-weight:600}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
@@ -153,12 +122,12 @@ h2{font-size:clamp(28px,4vw,46px);font-weight:700;letter-spacing:-.035em;line-he
 .btn.primary{background:var(--ink);color:var(--bg);box-shadow:0 10px 24px rgba(43,29,40,.18)}
 .btn.primary .ms{transition:transform .3s var(--spring)}
 .btn.primary:hover .ms{transform:translateX(3px) rotate(-12deg)}
-.btn.soft{background:var(--glass-2);box-shadow:inset 0 1px 0 var(--glass-edge),inset 0 0 0 1px var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.btn.soft{background:var(--glass-2);box-shadow:inset 0 1px 0 var(--glass-edge),inset 0 0 0 1px var(--line)}
 .btn.pink{background:var(--pink);color:#2b1d28;box-shadow:0 10px 24px rgba(224,103,156,.4)}
 
 .stack{display:grid;gap:16px;perspective:1000px}
 .card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
-.story,.flowcard{padding:20px 22px;border-radius:var(--r-l);will-change:transform;transition:transform .5s var(--ease)}
+.story,.flowcard{padding:20px 22px;border-radius:var(--r-l)}
 .story p.us{font-size:16.5px;line-height:1.5}
 .story p.us b{font-weight:600;background:linear-gradient(transparent 60%,var(--pink-soft) 60%)}
 .ac{list-style:none;margin-top:14px;display:grid;gap:8px;font-size:14px;color:var(--ink-2)}
@@ -207,10 +176,6 @@ h2{font-size:clamp(28px,4vw,46px);font-weight:700;letter-spacing:-.035em;line-he
 .stat>.lb{font-size:13.5px;color:var(--ink-2)}
 .stat>.lb::after{content:"→";margin-left:6px;opacity:0;display:inline-block;transform:translateX(-4px);transition:.25s}
 .stat:hover>.lb::after{opacity:.7;transform:none}
-/* odometer digits */
-.odo{display:inline-block;height:1.25em;margin:-.125em 0;overflow:hidden}
-.odo-s{display:flex;flex-direction:column;transition:transform 1.5s cubic-bezier(.2,.8,.2,1)}
-.odo-s span{height:1.25em;line-height:1.25em}
 /* breakdown tooltip */
 .stip{position:absolute;left:12px;bottom:calc(100% + 10px);width:max-content;min-width:220px;max-width:min(360px,calc(100vw - 32px));padding:12px 14px;border-radius:14px;
   background:#2b1d28;color:#ffefe3;font-size:13px;line-height:1.55;letter-spacing:0;box-shadow:0 16px 36px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,239,227,.12);
@@ -357,14 +322,8 @@ h2{font-size:clamp(28px,4vw,46px);font-weight:700;letter-spacing:-.035em;line-he
 .sideb{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
 .player{padding:24px;border-radius:var(--r-xl);display:flex;flex-direction:column;gap:22px}
 .vinyl{width:150px;height:150px;border-radius:50%;flex:none;position:relative;
-  background:repeating-radial-gradient(circle,#2b1d28 0 2px,#3a2a36 2px 4px);box-shadow:0 12px 30px rgba(43,29,40,.3);animation:spin 6s linear infinite}
+  background:repeating-radial-gradient(circle,#2b1d28 0 2px,#3a2a36 2px 4px);box-shadow:0 12px 30px rgba(43,29,40,.3)}
 .vinyl::after{content:"";position:absolute;inset:34%;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px #2b1d28}
-.vinyl:hover{animation-duration:2s}
-@keyframes spin{to{transform:rotate(360deg)}}
-.eq{display:flex;gap:3px;align-items:flex-end;height:20px}
-.eq i{width:4px;background:var(--pink-ink);border-radius:2px;animation:eq 1.1s ease-in-out infinite}
-.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}.eq i:nth-child(4){animation-delay:-.15s}
-@keyframes eq{0%,100%{height:5px}50%{height:20px}}
 .ctrls{display:flex;gap:10px;flex-wrap:wrap}
 .facts{display:grid;gap:16px}
 .fact{padding:22px;border-radius:var(--r-l)}
@@ -427,18 +386,8 @@ dialog[open] .spot-in{animation:pop .35s var(--spring)}
 .toast{position:fixed;top:84px;left:50%;transform:translateX(-50%) translateY(-20px);z-index:120;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:500;
   opacity:0;pointer-events:none;transition:.45s var(--spring);display:flex;gap:8px;align-items:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.confetti{position:fixed;width:9px;height:9px;z-index:130;pointer-events:none}
 
-/* card hover: tilt toward the pointer (set by JS), lift and glow */
-/* (selectors also out-rank the scroll-reveal rule once a card has revealed) */
-.tilt,.js .tilt[data-reveal].in{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));
-  transition:transform .5s var(--ease),box-shadow .35s,opacity .8s var(--ease)}
-.tilt.hov,.js .tilt.hov[data-reveal].in{--ty:-5px;transition:transform .12s linear,box-shadow .35s}
 .cf-node{position:relative}
-.glass.tilt.hov{box-shadow:var(--glass-shadow),inset 0 1px 0 var(--glass-edge),0 0 0 1.5px rgba(224,103,156,.55),0 18px 40px rgba(224,103,156,.22)}
-.tilt .glare{position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
-  background:radial-gradient(220px circle at var(--gx,50%) var(--gy,50%),rgba(224,103,156,.1),transparent 65%)}
-.tilt.hov .glare{opacity:1}
 /* ── 4. API console ── */
 .url .method{border:0;cursor:pointer;transition:transform .3s var(--spring)}
 .url .method:active{transform:scale(.92)}
@@ -456,22 +405,6 @@ dialog[open] .spot-in{animation:pop .35s var(--spring)}
 .resp .st.err{color:#d0453a}
 .resp .ms-time{margin-left:auto}
 
-/* ── A. floating BA icons (parallax) ── */
-.hero{position:relative}
-.floaters{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.hero .wrap{position:relative;z-index:1}
-.fl{position:absolute;display:grid;place-items:center;will-change:transform}
-.fl i{display:grid;place-items:center;font-style:normal;animation:bobf 7s ease-in-out infinite}
-.fl.icon i{width:54px;height:54px;border-radius:16px;background:var(--glass-2);box-shadow:inset 0 1px 0 var(--glass-edge),0 8px 20px rgba(43,29,40,.12);color:var(--pink-ink)}
-.fl.icon .ms{font-size:26px}
-.fl.txt i{font-family:var(--mono);font-weight:600;font-size:22px;color:var(--pink)}
-.fl.postit i{width:62px;height:58px;background:#ffe9a8;border-radius:3px 10px 10px 10px;box-shadow:0 10px 20px rgba(43,29,40,.18);rotate:-8deg;
-  font-size:10px;color:#2b1d28;font-family:var(--mono);padding:6px;text-align:left;place-items:start}
-.fl.small i{scale:.75}
-.fl{opacity:.38}
-.fl.far{opacity:.22;filter:blur(1.6px)}
-@keyframes bobf{50%{translate:0 -10px}}
-
 /* ── C. career flow draws itself while you scroll ── */
 .cf .seq{opacity:0;scale:.82;transition:opacity .45s var(--ease),scale .6s var(--spring)}
 .cf .seq.on{opacity:1;scale:1}
@@ -481,13 +414,12 @@ dialog[open] .spot-in{animation:pop .35s var(--spring)}
 .cf .cf-down.seq{opacity:1;scale:1 0;transform-origin:top center;transition:scale .45s var(--ease)}
 .cf .cf-down.seq.on{scale:1}
 .cf .cf-node.seq{transition:opacity .45s var(--ease),scale .6s var(--spring),transform .5s var(--ease),box-shadow .35s}
-.cf .cf-node.seq.hov{transition:opacity .45s var(--ease),scale .6s var(--spring),transform .12s linear,box-shadow .35s}
 .cf .cf-main.seq.on{animation:mainGlow 1.6s var(--ease) 1}
 @keyframes mainGlow{0%{box-shadow:0 20px 50px rgba(43,29,40,.22),0 0 0 6px var(--pink-soft)}40%{box-shadow:0 20px 50px rgba(43,29,40,.22),0 0 0 14px rgba(224,103,156,.45)}}
 
 /* motion */
-[data-enter]{opacity:0;transform:translateY(16px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.ready [data-enter]{opacity:1;transform:none}
+[data-enter]{transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.h-wait [data-enter]{opacity:0;transform:translateY(16px)}
 .js [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .js [data-reveal].in{opacity:1;transform:none}
 
@@ -521,7 +453,6 @@ dialog[open] .spot-in{animation:pop .35s var(--spring)}
   .stats{grid-template-columns:1fr 1fr}
   .stat,.stat:first-child,.stat:last-child{border-radius:0}
   .stat:nth-child(2){border-right:0}
-  .stat:nth-child(2){border-right:0}
   .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
   .ai-grid{grid-template-columns:1fr}
   .ai.span2{grid-column:auto}
@@ -533,8 +464,6 @@ dialog[open] .spot-in{animation:pop .35s var(--spring)}
   .flow::before{top:18px}.flow .pulse{top:13px}
   .top-actions .k-wrap{display:none}
   .vinyl{width:110px;height:110px}
-  .fl.hide-sm{display:none}
-  .fl{scale:.8}
   .dock{gap:4px;padding:7px;max-width:calc(100% - 16px)}
   .dock a{width:42px;height:42px;border-radius:13px}
   .head{grid-template-columns:1fr}
@@ -545,77 +474,18 @@ dialog[open] .spot-in{animation:pop .35s var(--spring)}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  [data-enter],.js [data-reveal]{opacity:1;transform:none}
-  .hero h1 .ln>span{transform:none}
-  .hero h1 .hl::after{transform:scaleX(1)}
-  .blob,.dots-bg,.story,.flowcard,.fl{transform:none!important}
+  .js [data-reveal]{opacity:1;transform:none}
   .cf .seq{opacity:1;scale:1}
 }
-/* ── boot loader: a small API panel loading the page ── */
-#boot{position:fixed;inset:0;z-index:300;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;background:var(--bg);padding:16px;
-  transition:opacity .5s var(--ease);animation:bootFailsafe 0s 6s forwards}
-@keyframes bootFailsafe{to{visibility:hidden;pointer-events:none}}   /* never block the page if JS fails */
-.booted #boot{display:none}
-#boot.out{opacity:0;pointer-events:none}
-#boot .bootbox{width:min(340px,100%);border-radius:18px;overflow:hidden;background:var(--bg-2);box-shadow:0 20px 60px rgba(0,0,0,.3),0 0 0 1px var(--line);
-  font-family:var(--mono);font-size:12.5px;transition:transform .5s var(--ease)}
-#boot.out .bootbox{transform:translateY(-12px) scale(.97)}
-#boot .prog{height:3px;background:var(--line)}
-#boot .prog i{display:block;height:100%;width:0;background:var(--pink);transition:width .3s var(--ease)}
-#boot .hd{display:flex;align-items:center;gap:8px;padding:12px 14px 8px;color:var(--ink-3)}
-#boot .hd .logo{width:22px;height:22px;font-size:11px}
-#boot .hd b{color:var(--ink);font-weight:600}
-#boot .hd span:last-child{margin-left:auto}
-#boot ul{list-style:none;padding:2px 14px 12px}
-#boot li{display:grid;grid-template-columns:40px 1fr auto;gap:8px;align-items:center;padding:5px 0;color:var(--ink-2);
-  opacity:0;translate:0 4px;transition:opacity .2s,translate .3s var(--spring)}
-#boot li.on{opacity:1;translate:0 0}
-#boot li .m{font-weight:700;color:var(--pink-ink);font-size:11px}
-#boot li .st{font-weight:700;color:var(--ink-3);min-width:28px;text-align:right}
-#boot li.ok .st{color:#3fbf7f}
-#boot li .spin{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--pink);animation:spin .7s linear infinite;vertical-align:-1px}
-#boot .ft{display:flex;justify-content:space-between;padding:9px 14px 11px;border-top:1px solid var(--line);color:var(--ink-3);font-size:11.5px}
-#boot .ft b{color:var(--ink)}
-@media (prefers-reduced-motion:reduce){#boot{display:none}}
 </style>
-<script>try{if(sessionStorage.getItem('palmy-booted'))document.documentElement.classList.add('booted')}catch(e){}</script>
+<script>{const d=document.documentElement;d.classList.add('h-wait');setTimeout(()=>d.classList.remove('h-wait'),2500)}</script>
 </head>
 <body>
-<!-- Palmy · liquid glass edition. Theme: the BA's own artifacts (user story, flow, spec document, API, change request).
+<!-- Palmy portfolio. Theme: the BA's own artifacts (user story, flow, spec document, API, change request).
      The main page of the site. -->
-<div id="boot" role="status" aria-live="polite" aria-label="Loading the portfolio">
-  <div class="bootbox">
-    <div class="prog"><i id="boot-prog"></i></div>
-    <div class="hd"><span class="logo">p</span><b>palmy.portfolio</b><span id="boot-state">loading…</span></div>
-    <ul id="boot-list">
-      <li><span class="m">GET</span><span>/requirements</span><span class="st"></span></li>
-      <li><span class="m">GET</span><span>/user-stories</span><span class="st"></span></li>
-      <li><span class="m">GET</span><span>/clients</span><span class="st"></span></li>
-      <li><span class="m">POST</span><span>/uat</span><span class="st"></span></li>
-      <li><span class="m">GET</span><span>/portfolio</span><span class="st"></span></li>
-    </ul>
-    <div class="ft"><span id="boot-sum">0 / 5 requests</span><b id="boot-ms">0 ms</b></div>
-  </div>
-</div>
 <a class="skip" href="#main">Skip to content</a>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="liquid" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-    <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/>
-    <feGaussianBlur in="n" stdDeviation="2" result="nb"/>
-    <feDisplacementMap in="SourceGraphic" in2="nb" scale="34" xChannelSelector="R" yChannelSelector="G"/>
-  </filter>
-</svg>
-
-<div class="wallpaper" aria-hidden="true">
-  <div class="blob a" data-par="0.12"><i></i></div>
-  <div class="blob b" data-par="-0.08"><i></i></div>
-  <div class="blob c" data-par="0.18"><i></i></div>
-  <div class="blob d" data-par="-0.14"><i></i></div>
-</div>
-<div class="dots-bg" aria-hidden="true" data-par="0.05"></div>
-
-<header class="topbar glass liquid">
+<header class="topbar glass">
   <a href="#top" class="brand" aria-label="Palmy, back to top"><span class="logo">p</span>Palmy</a>
   <div class="top-actions">
     <button class="icon-btn k-wrap" id="open-spot" aria-label="Open quick menu"><span class="ms" style="font-size:18px">search</span>Quick menu <span class="kbd">Ctrl K</span></button>
@@ -626,16 +496,9 @@ dialog[open] .spot-in{animation:pop .35s var(--spring)}
 <main id="main">
 <!-- HERO -->
 <section class="hero" id="top">
-  <div class="floaters" aria-hidden="true">
-    <span class="fl icon" data-z="0.35" style="left:2%;top:11%"><i><span class="ms">sticky_note_2</span></i></span>
-    <span class="fl txt far" data-z="0.15" style="left:3%;top:84%"><i>→</i></span>
-    <span class="fl txt" data-z="0.4" style="left:94%;top:13%"><i>✓</i></span>
-    <span class="fl txt far hide-sm" data-z="0.12" style="left:95%;top:47%"><i>{ }</i></span>
-    <span class="fl icon far hide-sm" data-z="0.25" style="left:92%;top:80%"><i><span class="ms">api</span></i></span>
-  </div>
   <div class="wrap hero-grid">
     <div>
-      <span class="hello glass" data-enter><span class="wave">👋</span> hi, i'm palmy <span class="status-dot" title="Open to work"></span></span>
+      <span class="hello glass" data-enter>👋 hi, i'm palmy <span class="status-dot" title="Open to work"></span></span>
       <h1 aria-label="akarasiri chaowana">
         <span class="ln"><span>akarasiri<span class="dot">.</span></span></span>
         <span class="ln"><span><span class="hl">chaowana</span></span></span>
@@ -648,7 +511,7 @@ dialog[open] .spot-in{animation:pop .35s var(--spring)}
     </div>
 
     <div class="stack" data-enter style="transition-delay:.25s">
-      <div class="story glass liquid" data-depth="8">
+      <div class="story glass">
         <div class="card-top"><span class="chip p">US-001 · User story</span><span class="small">priority: high</span></div>
         <p class="us">As a <b>hiring team</b>, I want a BA who speaks both business and developer, so that <b>specs ship without rework</b>.</p>
         <ul class="ac" id="ac" aria-label="Acceptance criteria">
@@ -657,7 +520,7 @@ dialog[open] .spot-in{animation:pop .35s var(--spring)}
           <li><span class="box"><svg viewBox="0 0 12 12"><path d="M2 6.5 5 9l5-6"/></svg></span><span>Runs UAT until the client signs off</span></li>
         </ul>
       </div>
-      <div class="flowcard glass liquid" data-depth="-10">
+      <div class="flowcard glass">
         <div class="card-top"><span class="chip p">Process flow</span><span class="small">how a request becomes a release</span></div>
         <div class="flow" id="flow" aria-label="Request, user story, API spec, build, UAT sign-off">
           <span class="pulse" aria-hidden="true"></span>
@@ -677,11 +540,11 @@ dialog[open] .spot-in{animation:pop .35s var(--spring)}
 </section>
 
 <div class="wrap" data-reveal>
-  <div class="stats glass liquid">
+  <div class="stats glass">
     <a class="stat" href="#clients" data-hl="all"><b data-odo="8" aria-label="8">8</b><span class="lb">Projects delivered</span>
       <span class="stip" role="tooltip"><span class="h">by industry</span><span class="bar" aria-hidden="true"><i style="--w:4"></i><i style="--w:1"></i><i style="--w:1"></i><i style="--w:1"></i><i style="--w:1"></i></span>
         <span class="r"><span>FMCG</span><b>4</b></span><span class="r"><span>Telecommunications</span><b>1</b></span><span class="r"><span>Agriculture</span><b>1</b></span><span class="r"><span>Transportation</span><b>1</b></span><span class="r"><span>Insurance</span><b>1</b></span></span></a>
-    <a class="stat" href="#journey" data-hl="years"><b id="xp-total" aria-label="2 years 9 months">2y 9m</b><span class="lb">Experience</span><span class="xs"><span class="xp-ft">1y 4m</span> full-time · 1y 5m intern</span>
+    <a class="stat" href="#journey" data-hl="years"><b id="xp-total" aria-label="2 years 10 months">2y 10m</b><span class="lb">Experience</span><span class="xs"><span class="xp-ft">1y 4m</span> full-time · 1y 5m intern</span>
       <span class="stip" role="tooltip"><span class="h">full-time + internship</span>
         <span class="r"><span>Full-time <i>· Jul 2025 – now</i></span><b class="xp-ft">1y 4m</b></span><span class="r"><span>Internship <i>· Jan 2024 – May 2025</i></span><b>1y 5m</b></span></span></a>
     <a class="stat" href="#journey" data-hl="companies"><b data-odo="3" aria-label="3">3</b><span class="lb">Companies</span>
@@ -697,20 +560,20 @@ dialog[open] .spot-in{animation:pop .35s var(--spring)}
 <section id="clients">
   <div class="wrap">
     <div class="head" data-reveal><span class="num">01</span><span class="kicker">Trusted by</span><h2>Platforms I've helped shape</h2></div>
-    <div class="artifact glass" data-reveal data-type><span class="kind">API</span><span class="tx" id="cl-tx">GET /clients?analyst=<b>palmy</b> → <span class="ok">200 OK</span> · 5 industries</span></div>
+    <div class="artifact glass" data-reveal><span class="kind">API</span><span class="tx" id="cl-tx">GET /clients?analyst=<b>palmy</b> → <span class="ok">200 OK</span> · 5 industries</span></div>
     <div data-reveal>
       <div class="inds" role="list" aria-label="Projects by industry">
-        <article class="ind lead tilt" role="listitem" data-loyalty data-n="4" data-sys="Customer Loyalty Platform x3, Loyalty &amp; E-commerce Platform x1">
+        <article class="ind lead" role="listitem" data-loyalty data-n="4" data-sys="Customer Loyalty Platform x3, Loyalty &amp; E-commerce Platform x1">
           <span class="big" aria-hidden="true">4</span>
           <span class="k">4 projects</span>
           <h3>Fast-Moving Consumer Goods</h3>
           <span class="sub">FMCG · Food &amp; Beverage</span>
           <ul><li>Customer Loyalty Platform<span>×3</span></li><li>Loyalty &amp; E-commerce Platform<span>×1</span></li></ul>
         </article>
-        <article class="ind tilt" role="listitem" data-loyalty data-n="1" data-sys="Employee Flexible Benefits Platform"><span class="k">1 project</span><h3>Telecommunications</h3><p>Employee Flexible Benefits Platform</p></article>
-        <article class="ind tilt" role="listitem" data-loyalty data-n="1" data-sys="Customer Loyalty Platform"><span class="k">1 project</span><h3>Agriculture &amp; Fertilizers</h3><p>Customer Loyalty Platform</p></article>
-        <article class="ind tilt" role="listitem" data-loyalty data-n="1" data-sys="Customer Loyalty Platform"><span class="k">1 project</span><h3>Transportation &amp; Infrastructure</h3><p>Customer Loyalty Platform</p></article>
-        <article class="ind tilt" role="listitem" data-n="1" data-sys="Tax Calculation &amp; Insurance Agent Management on Salesforce (Internship)"><span class="k">1 project</span><h3>Insurance</h3><p>Tax Calculation &amp; Agent Management on Salesforce · Internship</p></article>
+        <article class="ind" role="listitem" data-loyalty data-n="1" data-sys="Employee Flexible Benefits Platform"><span class="k">1 project</span><h3>Telecommunications</h3><p>Employee Flexible Benefits Platform</p></article>
+        <article class="ind" role="listitem" data-loyalty data-n="1" data-sys="Customer Loyalty Platform"><span class="k">1 project</span><h3>Agriculture &amp; Fertilizers</h3><p>Customer Loyalty Platform</p></article>
+        <article class="ind" role="listitem" data-loyalty data-n="1" data-sys="Customer Loyalty Platform"><span class="k">1 project</span><h3>Transportation &amp; Infrastructure</h3><p>Customer Loyalty Platform</p></article>
+        <article class="ind" role="listitem" data-n="1" data-sys="Tax Calculation &amp; Insurance Agent Management on Salesforce (Internship)"><span class="k">1 project</span><h3>Insurance</h3><p>Tax Calculation &amp; Agent Management on Salesforce · Internship</p></article>
       </div>
       <div class="inds-note mono">8 projects · 5 industries</div>
     </div>
@@ -721,22 +584,22 @@ dialog[open] .spot-in{animation:pop .35s var(--spring)}
 <section id="journey">
   <div class="wrap">
     <div class="head" data-reveal><span class="num">02</span><span class="kicker">Journey</span><h2>Where I've worked</h2></div>
-    <div class="artifact glass" data-reveal data-type><span class="kind">FLOW</span><span class="tx">career.flow · 4 steps · click a step to inspect it</span></div>
+    <div class="artifact glass" data-reveal><span class="kind">FLOW</span><span class="tx">career.flow · 4 steps · click a step to inspect it</span></div>
     <div class="cf glass" data-reveal>
       <div class="cf-row">
         <span class="cf-term seq"><span class="ms" style="font-size:16px">play_circle</span>Start</span>
         <span class="conn seq" aria-hidden="true"></span>
-        <button class="cf-node tilt seq" type="button" aria-expanded="false" aria-controls="cf-inspect" data-i="0">
+        <button class="cf-node seq" type="button" aria-expanded="false" aria-controls="cf-inspect" data-i="0">
           <span class="st">Step 1</span><b>Freelance Web Collaborator</b><span class="co">Srinakharinwirot University (GEP)</span><span class="wh">Jun – Aug 2023</span>
           <template><ul><li>Worked with 6 peers to improve the Guidance and Educational Psychology department website.</li><li>Wrote the user manual and translated content for Thai and English users.</li><li>Built data mockups for testing and demos.</li></ul><div class="chips"><span class="chip">User manual</span><span class="chip">Content writing</span><span class="chip">Data mockup</span><span class="chip">Bilingual</span></div></template>
         </button>
         <span class="conn seq" aria-hidden="true"></span>
-        <button class="cf-node tilt seq" type="button" aria-expanded="false" aria-controls="cf-inspect" data-i="1">
-          <span class="st">Step 2</span><b>IT Support Intern</b><span class="co">Union Inta</span><span class="wh">Jun – Aug 2023 · 3 months</span>
+        <button class="cf-node seq" type="button" aria-expanded="false" aria-controls="cf-inspect" data-i="1">
+          <span class="st">Step 2</span><b>IT Support Intern</b><span class="co">Union Inta</span><span class="wh">Jun – Aug 2023 · same summer as step 1</span>
           <template><ul><li>Edited SSRS reports in Microsoft Report Builder and uploaded them into the ERP.</li><li>Used SQL to pull data and run calculations for report changes.</li><li>Fixed data errors across documents, invoices and warranty reports.</li></ul><div class="chips"><span class="chip">SSRS</span><span class="chip">SQL Server</span><span class="chip">Report Builder</span><span class="chip">ERP</span></div></template>
         </button>
         <span class="conn seq" aria-hidden="true"></span>
-        <button class="cf-node tilt seq" type="button" aria-expanded="false" aria-controls="cf-inspect" data-i="2">
+        <button class="cf-node seq" type="button" aria-expanded="false" aria-controls="cf-inspect" data-i="2">
           <span class="st">Step 3</span><b>Junior Business Analyst (Internship)</b><span class="co">B3 Technology</span><span class="wh">Jan 2024 – May 2025 · 17 months</span>
           <template><ul><li>Improved the efficiency and reliability of Salesforce solutions for insurance clients.</li><li>Wrote PostgreSQL queries in DBeaver for faster data retrieval and analysis.</li><li>Turned client needs into Trigger Flows inside Salesforce.</li><li>Wrote and ran test cases to keep the system stable.</li><li>Supported Salesforce customisation and automation workflows.</li></ul><div class="chips"><span class="chip">Salesforce</span><span class="chip">PostgreSQL</span><span class="chip">Trigger Flow</span><span class="chip">DBeaver</span><span class="chip">Test cases</span></div></template>
         </button>
@@ -774,8 +637,8 @@ dialog[open] .spot-in{animation:pop .35s var(--spring)}
 <section id="toolkit">
   <div class="wrap">
     <div class="head" data-reveal><span class="num">03</span><span class="kicker">Toolkit</span><h2>What I bring to a project</h2></div>
-    <div class="artifact glass" data-reveal data-type><span class="kind">DOC</span><span class="tx">BA_Capabilities_Spec.docx · section 4 · approved</span></div>
-    <article class="doc glass liquid" data-reveal>
+    <div class="artifact glass" data-reveal><span class="kind">DOC</span><span class="tx">BA_Capabilities_Spec.docx · section 4 · approved</span></div>
+    <article class="doc glass" data-reveal>
       <div class="doc-head">
         <div><div class="ttl">4. Capabilities</div><div class="ver">version 2.0 · owner: Akarasiri C. · last updated this month</div></div>
         <nav class="toc" aria-label="Sections in this document"><a href="#c41">4.1</a><a href="#c42">4.2</a><a href="#c43">4.3</a><a href="#c44">4.4</a><a href="#c45">4.5</a></nav>
@@ -800,13 +663,13 @@ dialog[open] .spot-in{animation:pop .35s var(--spring)}
 <section id="ai">
   <div class="wrap">
     <div class="head" data-reveal><span class="num">04</span><span class="kicker">With AI</span><h2>AI in my daily workflow</h2></div>
-    <div class="artifact glass" data-reveal data-type><span class="kind">STORY</span><span class="tx">As a BA, I want AI to draft the first version, so that I spend my time on judgment.</span></div>
+    <div class="artifact glass" data-reveal><span class="kind">STORY</span><span class="tx">As a BA, I want AI to draft the first version, so that I spend my time on judgment.</span></div>
     <div class="ai-grid">
-      <div class="ai glass span2 tilt" data-reveal><span class="chip p" style="align-self:flex-start">Hybrid BA × AI</span>
+      <div class="ai glass span2" data-reveal><span class="chip p" style="align-self:flex-start">Hybrid BA × AI</span>
         <p class="quote">"I don't just prompt AI — <em>I design how AI fits into the work.</em>"</p>
         <p>A BA with a dev foundation: precise with the model, focused on the business requirement.</p></div>
-      <div class="ai glass tilt" data-reveal><h3>AI-assisted analysis</h3><p>Claude drafts requirement documents, user stories and process diagrams. My BA judgment reviews every line.</p></div>
-      <div class="ai glass tilt" data-reveal><h3>Data validation</h3><p>Python and openpyxl to cross-check Excel data; Azure DevOps MCP to generate work items.</p></div>
+      <div class="ai glass" data-reveal><h3>AI-assisted analysis</h3><p>Claude drafts requirement documents, user stories and process diagrams. My BA judgment reviews every line.</p></div>
+      <div class="ai glass" data-reveal><h3>Data validation</h3><p>Python and openpyxl to cross-check Excel data; Azure DevOps MCP to generate work items.</p></div>
       <div class="ai glass span2 vid" data-reveal>
         <div class="card-top"><span class="chip p">AI video workflow</span><span class="small">shorts · lyric clips</span></div>
         <h3>From an idea to a posted clip, with AI at every step</h3>
@@ -827,16 +690,15 @@ dialog[open] .spot-in{animation:pop .35s var(--spring)}
 <section id="off-the-clock">
   <div class="wrap">
     <div class="head" data-reveal><span class="num">05</span><span class="kicker">Off the clock</span><h2>Beyond the spreadsheets</h2></div>
-    <div class="artifact glass" data-reveal data-type><span class="kind">CR</span><span class="tx">Change request CR-006 · scope: + music · impact: none on delivery</span></div>
+    <div class="artifact glass" data-reveal><span class="kind">CR</span><span class="tx">Change request CR-006 · scope: + music · impact: none on delivery</span></div>
     <div class="sideb">
-      <div class="player glass liquid" data-reveal>
+      <div class="player glass" data-reveal>
         <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
           <div class="vinyl" aria-hidden="true"></div>
           <div>
             <span class="chip p">R&amp;B · Hip-hop</span>
             <p style="font-size:clamp(30px,3.6vw,42px);font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-top:10px">PALMY QME</p>
             <p class="small" style="margin-top:4px">Artist on YouTube and SoundCloud</p>
-            <div class="eq" style="margin-top:12px" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           </div>
         </div>
         <div class="ctrls">
@@ -846,9 +708,9 @@ dialog[open] .spot-in{animation:pop .35s var(--spring)}
         </div>
       </div>
       <div class="facts">
-        <div class="fact glass tilt" data-reveal><b>6M+</b><span>Streams across all platforms · 7,000+ a day</span></div>
-        <div class="fact glass tilt" data-reveal><b>20K+</b><span>TikTok followers · ~10M hashtag views</span></div>
-        <div class="fact glass tilt" data-reveal><b>🥇 Gold</b><span>Computer Design, งานศิลปหัตถกรรมนักเรียน ครั้งที่ 67 (2016 &amp; 2017)</span></div>
+        <div class="fact glass" data-reveal><b>6M+</b><span>Streams across all platforms · 7,000+ a day</span></div>
+        <div class="fact glass" data-reveal><b>20K+</b><span>TikTok followers · ~10M hashtag views</span></div>
+        <div class="fact glass" data-reveal><b>🥇 Gold</b><span>Computer Design, งานศิลปหัตถกรรมนักเรียน ครั้งที่ 67 (2016 &amp; 2017)</span></div>
       </div>
     </div>
   </div>
@@ -858,9 +720,9 @@ dialog[open] .spot-in{animation:pop .35s var(--spring)}
 <section id="contact">
   <div class="wrap">
     <div class="head" data-reveal><span class="num">06</span><span class="kicker">Say hi</span><h2>Let's make the spec clear</h2></div>
-    <div class="artifact glass" data-reveal data-type><span class="kind">API</span><span class="tx">POST /contact → <span class="ok">201 Created</span> · the console below works, try it</span></div>
+    <div class="artifact glass" data-reveal><span class="kind">API</span><span class="tx">POST /contact → <span class="ok">201 Created</span> · the console below works, try it</span></div>
     <div class="contact-grid">
-      <div class="req glass liquid" data-reveal>
+      <div class="req glass" data-reveal>
         <form class="url" id="api-form" autocomplete="off">
           <button class="method" type="button" id="api-method" aria-label="Switch request method">POST</button>
           <input class="path" id="api-path" value="/contact" aria-label="Endpoint path, try /clients or /skills" spellcheck="false" />
@@ -905,7 +767,7 @@ dialog[open] .spot-in{animation:pop .35s var(--spring)}
   </div>
 </footer>
 
-<nav class="dock glass liquid" aria-label="Sections">
+<nav class="dock glass" aria-label="Sections">
   <a href="#top" data-sec="top" aria-label="Home"><span class="ms">home</span><span class="tip">Home</span></a>
   <a href="#clients" data-sec="clients" aria-label="Clients"><span class="ms">view_kanban</span><span class="tip">Clients</span></a>
   <a href="#journey" data-sec="journey" aria-label="Journey"><span class="ms">account_tree</span><span class="tip">Journey</span></a>
@@ -933,14 +795,13 @@ dialog[open] .spot-in{animation:pop .35s var(--spring)}
   root.classList.add('js');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(pointer: fine)').matches;
-  if (window.chrome && fine) root.classList.add('lg-refract');
 
   // theme
   const setTheme = t => { root.dataset.theme = t; $('#theme-ic').textContent = t === 'dark' ? 'light_mode' : 'dark_mode';
     $('meta[name="theme-color"]').content = t === 'dark' ? '#1b1420' : '#fff6ef'; };
-  // dark by default; only a manual switch is remembered
+  // light by default; only a manual switch is remembered
   let saved = null; try { saved = localStorage.getItem('palmy-theme-choice'); } catch (e) {}
-  setTheme(saved || 'dark');
+  setTheme(saved || 'light');
   const toggleTheme = () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; setTheme(t);
     try { localStorage.setItem('palmy-theme-choice', t); } catch (e) {} };
   $('#theme-btn').addEventListener('click', toggleTheme);
@@ -948,7 +809,7 @@ dialog[open] .spot-in{animation:pop .35s var(--spring)}
   // hero entrance, AC ticks and the flow demo all start when the loader leaves
   let started = false;
   const start = () => { if (started) return; started = true;
-    document.body.classList.add('ready');
+    root.classList.remove('h-wait');
     $$('#ac li').forEach((li, i) => reduce ? li.classList.add('on') : setTimeout(() => li.classList.add('on'), 900 + i * 450));
     setTimeout(runFlow, 2200); };
   $('#yr').textContent = new Date().getFullYear();
@@ -972,31 +833,7 @@ dialog[open] .spot-in{animation:pop .35s var(--spring)}
     flowT.push(setTimeout(() => flow.classList.remove('run'), 300 + nodes.length * 700 + 400));
   }
   $('#run-flow').addEventListener('click', runFlow);
-  // ── boot loader: five API calls go out one after another, then it fades (once per visit) ──
-  (() => {
-    const boot = $('#boot');
-    if (!boot || root.classList.contains('booted') || reduce) { boot?.remove(); requestAnimationFrame(start); setTimeout(start, 400); return; }
-    const items = $$('#boot-list li'), prog = $('#boot-prog'), codes = ['200', '200', '200', '201', '200'];
-    let done = false, total = 0, timers = [];
-    const finish = () => { if (done) return; done = true; timers.forEach(clearTimeout);
-      items.forEach((li, i) => { li.classList.add('on', 'ok'); li.querySelector('.st').textContent = codes[i]; });
-      prog.style.width = '100%'; $('#boot-sum').textContent = `${items.length} / ${items.length} requests`; $('#boot-state').textContent = 'ready ✓';
-      try { sessionStorage.setItem('palmy-booted', '1'); } catch (e) {}
-      setTimeout(() => { boot.classList.add('out'); start(); }, 300);
-      setTimeout(() => boot.remove(), 900); };
-    let t = 150;
-    items.forEach((li, i) => {
-      const ms = 90 + Math.round(Math.random() * 140);
-      timers.push(setTimeout(() => { li.classList.add('on'); li.querySelector('.st').innerHTML = '<span class="spin"></span>'; }, t));
-      timers.push(setTimeout(() => { li.classList.add('ok'); li.querySelector('.st').textContent = codes[i]; total += ms;
-        prog.style.width = ((i + 1) / items.length * 100) + '%';
-        $('#boot-sum').textContent = `${i + 1} / ${items.length} requests`; $('#boot-ms').textContent = total + ' ms'; }, t + ms + 120));
-      t += 200 + ms / 2;
-    });
-    timers.push(setTimeout(finish, t + 450));
-    boot.addEventListener('click', finish);
-    addEventListener('keydown', finish, { once: true });
-  })();
+  requestAnimationFrame(start);
 
   // Bangkok clock
   const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Bangkok', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
@@ -1016,32 +853,11 @@ dialog[open] .spot-in{animation:pop .35s var(--spring)}
   }));
   $('#cf-x').addEventListener('click', closeInsp);
 
-  // card hover: tilt toward the pointer + a pink glare where the pointer is
-  if (fine && !reduce) $$('.tilt').forEach(c => {
-    const g = document.createElement('span'); g.className = 'glare'; c.appendChild(g);
-    let r, tr = 0;
-    c.addEventListener('pointerenter', () => { r = c.getBoundingClientRect(); c.classList.add('hov'); });
-    c.addEventListener('pointermove', e => { cancelAnimationFrame(tr); tr = requestAnimationFrame(() => {
-      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      c.style.setProperty('--ry', ((x - .5) * 7).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((.5 - y) * 7).toFixed(2) + 'deg');
-      c.style.setProperty('--gx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--gy', (y * 100).toFixed(1) + '%'); }); }, { passive: true });
-    c.addEventListener('pointerleave', () => { cancelAnimationFrame(tr); c.classList.remove('hov'); c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
-  });
-
-  // artifact lines type themselves out once
-  const typeOut = el => { const tx = el.querySelector('.tx'); if (reduce || !tx) return;
-    const html = tx.innerHTML, text = tx.textContent; tx.textContent = ''; let i = 0;
-    const cur = document.createElement('span'); cur.className = 'cursor';
-    const step = () => { i += 2; tx.textContent = text.slice(0, i); tx.appendChild(cur);
-      if (i < text.length) setTimeout(step, 18); else { tx.innerHTML = html; tx.appendChild(cur); setTimeout(() => cur.remove(), 2200); } };
-    step(); };
-
   // gentle reveal (once)
   const rio = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; rio.unobserve(en.target);
     const sibs = [...en.target.parentElement.children].filter(c => c.hasAttribute('data-reveal'));
     en.target.style.transitionDelay = (Math.max(0, sibs.indexOf(en.target)) % 4) * 80 + 'ms';
-    en.target.classList.add('in');
-    if (en.target.hasAttribute('data-type')) setTimeout(() => typeOut(en.target), 250); }), { rootMargin: '0px 0px -8% 0px' });
+    en.target.classList.add('in'); }), { rootMargin: '0px 0px -8% 0px' });
   $$('[data-reveal]').forEach(el => reduce ? el.classList.add('in') : rio.observe(el));
 
   // ── 4. API console: GET endpoints answer from the page's own content ──
@@ -1079,18 +895,6 @@ dialog[open] .spot-in{animation:pop .35s var(--spring)}
   $('#api-form').addEventListener('submit', e => { e.preventDefault(); callApi(); });
   $$('.quick button').forEach(b => b.addEventListener('click', () => { const [m, p] = b.dataset.q.split(' '); mBtn.textContent = m; pIn.value = p; callApi(); }));
 
-  // ── A. floating BA icons: depth parallax on scroll + pointer ──
-  const fls = $$('.fl');
-  if (!reduce && fls.length) {
-    let px = 0, py = 0, fr = 0;
-    const drawFl = () => { fr = 0; const y = scrollY;
-      fls.forEach(f => { const z = +f.dataset.z; f.style.transform = `translate3d(${px * z * 60}px,${py * z * 60 - y * z}px,0)`; }); };
-    const ask = () => { if (!fr) fr = requestAnimationFrame(drawFl); };
-    addEventListener('scroll', ask, { passive: true });
-    if (fine) addEventListener('pointermove', e => { px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5; ask(); }, { passive: true });
-    drawFl();
-  }
-
   // ── C. career flow draws itself step by step as it scrolls into view ──
   const cfEl = $('.cf'), seqs = $$('.cf .seq');
   if (reduce) seqs.forEach(x => x.classList.add('on'));
@@ -1105,45 +909,8 @@ dialog[open] .spot-in{animation:pop .35s var(--spring)}
     addEventListener('scroll', onCf, { passive: true }); step();
   }
 
-  // specular highlight follows the pointer
-  // only glass on screen and near the pointer gets updated (each update repaints its backdrop)
-  if (fine && !reduce) {
-    const vis = new Set();
-    const gio = new IntersectionObserver(es => es.forEach(en => en.isIntersecting ? vis.add(en.target) : vis.delete(en.target)));
-    $$('.glass').forEach(g => gio.observe(g));
-    let raf = 0, lx = 0, ly = 0;
-    addEventListener('pointermove', e => { lx = e.clientX; ly = e.clientY; if (raf) return;
-      raf = requestAnimationFrame(() => { raf = 0;
-        for (const g of vis) { const r = g.getBoundingClientRect();
-          if (lx < r.left - 260 || lx > r.right + 260 || ly < r.top - 260 || ly > r.bottom + 260) continue;
-          g.style.setProperty('--mx', (lx - r.left) + 'px'); g.style.setProperty('--my', (ly - r.top) + 'px'); } }); }, { passive: true });
-  }
-
-  // parallax: background on scroll, hero cards on pointer; text never moves
-  if (!reduce) {
-    const layers = $$('[data-par]'); let ticking = false;
-    const onScroll = () => { if (ticking) return; ticking = true;
-      requestAnimationFrame(() => { ticking = false; const y = scrollY; layers.forEach(l => l.style.transform = `translate3d(0,${-y * +l.dataset.par}px,0)`); }); };
-    addEventListener('scroll', onScroll, { passive: true }); onScroll();
-    if (fine) {
-      const cards = $$('[data-depth]'), hero = $('.hero');
-      let hr = 0;
-      hero.addEventListener('pointermove', e => { const cx = e.clientX / innerWidth - .5, cy = e.clientY / innerHeight - .5; cancelAnimationFrame(hr);
-        hr = requestAnimationFrame(() => cards.forEach(w => { const d = +w.dataset.depth; w.style.transform = `translate3d(${cx * d}px,${cy * d}px,0) rotateX(${-cy * 2.5}deg) rotateY(${cx * 2.5}deg)`; })); }, { passive: true });
-      hero.addEventListener('pointerleave', () => cards.forEach(w => w.style.transform = ''));
-    }
-  }
-
-  // dock magnification + active section
+  // dock: active section
   const dock = $('.dock'), items = $$('a', dock);
-  if (fine && !reduce) {
-    let dr = 0, centres = [];
-    dock.addEventListener('pointerenter', () => centres = items.map(it => { it.style.transform = ''; const r = it.getBoundingClientRect(); return r.left + r.width / 2; }));
-    dock.addEventListener('pointermove', e => { const x = e.clientX; cancelAnimationFrame(dr);
-      dr = requestAnimationFrame(() => items.forEach((it, i) => { const s = 1 + Math.max(0, .5 - Math.abs(x - centres[i]) / 220);
-        it.style.transform = `scale(${s.toFixed(3)}) translateY(${-(s - 1) * 14}px)`; })); }, { passive: true });
-    dock.addEventListener('pointerleave', () => items.forEach(it => it.style.transform = ''));
-  }
   const map = { ai: 'toolkit' };
   const io = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return;
     const id = map[en.target.id] || en.target.id; items.forEach(a => a.classList.toggle('active', a.dataset.sec === id)); }), { rootMargin: '-45% 0px -50% 0px' });
@@ -1161,20 +928,8 @@ dialog[open] .spot-in{animation:pop .35s var(--spring)}
     $$('.xp-ft').forEach(e => e.textContent = ym(ft)); $('#xp-total').dataset.odo = ym(tot);
     $('#xp-total').setAttribute('aria-label', `${Math.floor(tot / 12)} years ${tot % 12} months`); }
 
-  // odometer: each digit rolls from 0 to its value, units stay put
-  $$('[data-odo]').forEach(el => {
-    el.innerHTML = [...el.dataset.odo].map(ch => /\d/.test(ch)
-      ? `<span class="odo" aria-hidden="true"><span class="odo-s" data-d="${ch}">${'0123456789'.split('').map(d => `<span>${d}</span>`).join('')}</span></span>`
-      : ch === ' ' ? '' : `<span class="u" aria-hidden="true">${ch}</span>`).join('');
-  });
-  // once a digit stops, swap the clipped strip for a plain digit, so no font or zoom level can cut it
-  const settle = c => { const d = document.createElement('span'); d.setAttribute('aria-hidden', 'true'); d.textContent = c.dataset.d; c.parentNode.replaceWith(d); };
-  const roll = el => el.querySelectorAll('.odo-s').forEach((c, i) => { if (c.dataset.d === '0') return settle(c); // no movement, no transitionend
-    c.addEventListener('transitionend', () => settle(c), { once: true });
-    c.style.transitionDelay = i * 120 + 'ms'; c.style.transform = `translateY(-${c.dataset.d * 10}%)`; });
-  if (reduce) $$('[data-odo] .odo-s').forEach(settle);
-  else { const cio = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; cio.unobserve(en.target); roll(en.target); }), { threshold: .6 });
-    $$('[data-odo]').forEach(c => cio.observe(c)); }
+  // stat numbers: units (y, m) set smaller
+  $$('[data-odo]').forEach(el => el.innerHTML = String(el.dataset.odo).replace(/(\d+)([a-z])/g, '$1<span class="u">$2</span>'));
 
   // stat click: scroll to the section, then flash what the number counts
   const hl = { all: () => $$('.ind'), loyalty: () => $$('.ind[data-loyalty]'),
@@ -1220,26 +975,8 @@ dialog[open] .spot-in{animation:pop .35s var(--spring)}
   spot.addEventListener('click', e => { if (e.target === spot) spot.close(); });
   $('#open-spot').addEventListener('click', openSpot);
 
-  // easter egg: type "palmy" anywhere, or click the logo 5 times
-  function party() {
-    say('<span class="ms">verified</span> Requirement approved. Let\'s talk!');
-    if (reduce) return;
-    const colours = ['#ff84ba', '#ffc1dc', '#ffefe3', '#ffffff'];
-    for (let i = 0; i < 70; i++) { const c = document.createElement('i'); c.className = 'confetti';
-      c.style.background = colours[i % 4]; c.style.borderRadius = i % 3 ? '2px' : '50%';
-      c.style.left = (50 + (Math.random() - .5) * 20) + 'vw'; c.style.top = '70px'; document.body.appendChild(c);
-      const dx = (Math.random() - .5) * 900, dy = 300 + Math.random() * 500, rot = Math.random() * 720;
-      c.animate([{ transform: 'translate(0,0) rotate(0)', opacity: 1 }, { transform: `translate(${dx}px,${dy}px) rotate(${rot}deg)`, opacity: 0 }],
-        { duration: 1400 + Math.random() * 900, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => c.remove(); }
-  }
-  let buf = '', clicks = 0, ct;
-  $('.brand').addEventListener('click', () => { clicks++; clearTimeout(ct); ct = setTimeout(() => clicks = 0, 1200); if (clicks >= 5) { clicks = 0; party(); } });
   addEventListener('keydown', e => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); spot.open ? spot.close() : openSpot(); return; }
-    if (e.target.closest('input,textarea') || e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
-    buf = (buf + e.key.toLowerCase()).slice(-5);
-    if (buf === 'palmy') party();
-  });
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); spot.open ? spot.close() : openSpot(); } });
 })();
 </script>
 </body>
