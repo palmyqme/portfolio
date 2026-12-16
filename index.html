@@ -280,50 +280,6 @@ section{position:relative}
 .st b{font-size:clamp(18px,2vw,22px);font-weight:600;letter-spacing:-.02em}
 .st span{color:var(--ink-2);font-size:13.5px}
 /* portfolio + certificates (both hidden until filled in) */
-.ws,.certs{padding:120px 0}
-.ws>.wrap>ul{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;margin-top:48px}
-.ws>.wrap li a{display:grid;gap:4px;padding:22px 0;border-top:1.5px dotted var(--line)}
-.ws>.wrap li b{font-size:18px;font-weight:600;letter-spacing:-.02em}
-.ws>.wrap li span{font-size:13px;color:var(--ink-2)}
-.ws>.wrap li a:hover b{color:var(--p-ink)}
-.ws{padding-bottom:120px}
-/* work cards: one per piece; each opens its own <dialog class="wd"> */
-.wks{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
-.wk{position:relative;isolation:isolate;overflow:hidden;display:grid;width:100%;text-align:left;border-radius:28px;background:#0e0b0c;color:#fff;
-  box-shadow:0 0 0 1px rgba(255,255,255,.06);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
-.wk:hover,.wk:focus-visible{transform:translateY(-6px);box-shadow:0 0 0 1px rgba(250,105,158,.5),0 30px 60px -30px rgba(250,105,158,.5)}
-.wk-pv{display:block;height:200px;padding:28px 0 0 28px;overflow:hidden}
-.wk-pv img{display:block;width:150%;max-width:none;height:auto;border-radius:12px 0 0 0;box-shadow:0 20px 50px -20px rgba(0,0,0,.7);transform-origin:0 0;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.wk:hover .wk-pv img,.wk:focus-visible .wk-pv img{transform:scale(1.04) translate(-2%,-2%)}
-.wk-tx{display:grid;gap:8px;padding:26px 30px 30px;border-top:1px solid rgba(255,255,255,.08);background:rgba(14,11,12,.55)}
-.wk-k,.fk{font-size:12px;color:#4add82}
-.wk-h{font-family:var(--fd);font-stretch:125%;font-weight:800;font-size:clamp(26px,2.6vw,36px);line-height:1;letter-spacing:-.04em}
-.wk-h i{font-style:normal;color:#fa699e}
-.wk-d{font-size:13.5px;color:rgba(255,231,240,.75)}
-.wk-go{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;font-weight:600;color:#ff9fc7}
-.wk-go .i{width:14px;height:14px;transition:transform .3s}
-.wk:hover .wk-go .i{transform:translateX(4px)}
-.wd{margin:auto;width:min(1080px,100% - 32px);max-height:calc(100% - 48px);border:0;border-radius:28px;padding:0;background:#141012;color:#fff;overflow:auto;
-  box-shadow:0 0 0 1px rgba(255,255,255,.08),0 60px 120px -30px rgba(0,0,0,.8)}
-.wd::backdrop{background:rgba(14,11,12,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.wd[open]{animation:wdin .5s cubic-bezier(.2,.7,.2,1)}
-@keyframes wdin{from{opacity:0;transform:translateY(30px) scale(.97)}}
-.wd-x{position:sticky;top:14px;float:right;margin:14px 14px 0 0;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:14px;z-index:2}
-.wd-x:hover{background:#fa699e}
-.wd-in{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:start;padding:56px}
-.wd-shots{display:grid;gap:22px}
-.wd-shots img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 60px -30px rgba(0,0,0,.8)}
-.wd-shots figcaption{font-size:12px;color:rgba(255,231,240,.6);margin-top:10px}
-.wd h3{font-family:var(--fd);font-stretch:125%;font-weight:800;font-size:clamp(40px,5vw,72px);line-height:.95;letter-spacing:-.045em;margin-top:14px}
-.wd h3 b{color:#fa699e}
-.wd-t>p:not(.chips){color:rgba(255,231,240,.8);font-size:14.5px;margin-top:18px}
-.wd-steps{list-style:none;counter-reset:s;display:grid;gap:10px;margin-top:22px;font-size:13.5px;color:rgba(255,231,240,.8)}
-.wd-steps li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:10px}
-.wd-steps li::before{content:counter(s);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(74,221,130,.16);color:#4add82;font-size:11px;font-weight:600}
-.wd-steps b{color:#fff;font-weight:600}
-.wd .chips{margin-top:22px}
-.wd .chips span{background:rgba(255,255,255,.09);color:#ffe7f0}
-.wd .fnote{font-size:11.5px;color:rgba(255,231,240,.5)}
 
 /* toolkit: one row per group, like a table in a spec */
 .kit{display:grid;margin-top:90px}
@@ -466,8 +422,7 @@ section{position:relative}
 @media (max-width:980px){
 }
 @media (max-width:860px){
-  .ct,.hero-b,.ws>.wrap>ul,.wks,.wd-in{grid-template-columns:1fr}
-  .wd-in{padding:28px 22px 32px;gap:28px}.wk-pv{height:180px}
+  .ct,.hero-b{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr 1fr}
   .pw{grid-template-columns:1fr;gap:40px}.pw .sh{position:static}
   .pt thead{display:none}
@@ -553,12 +508,11 @@ section{position:relative}
 </header>
 <nav class="toc" aria-label="Sections">
   <a href="#clients" data-sec="clients"><span>Projects</span><i>01</i></a>
-  <a href="#work" data-sec="work"><span>Work</span><i>02</i></a>
-  <a href="#journey" data-sec="journey"><span>Journey</span><i>03</i></a>
-  <a href="#toolkit" data-sec="toolkit"><span>How I work</span><i>04</i></a>
-  <a href="#ai" data-sec="ai"><span>AI</span><i>05</i></a>
-  <a href="#off-the-clock" data-sec="off-the-clock"><span>Music</span><i>06</i></a>
-  <a href="#contact" data-sec="contact"><span>Contact</span><i>07</i></a>
+  <a href="#journey" data-sec="journey"><span>Journey</span><i>02</i></a>
+  <a href="#toolkit" data-sec="toolkit"><span>How I work</span><i>03</i></a>
+  <a href="#ai" data-sec="ai"><span>AI</span><i>04</i></a>
+  <a href="#off-the-clock" data-sec="off-the-clock"><span>Music</span><i>05</i></a>
+  <a href="#contact" data-sec="contact"><span>Contact</span><i>06</i></a>
 </nav>
 
 <main id="main">
@@ -626,50 +580,6 @@ section{position:relative}
     </table>
   </div>
 </section>
-
-<!-- Portfolio. To add a piece: copy one <li> card (new data-open id) and one <dialog class="wd"> with that id. -->
-<section class="ws" id="work" aria-labelledby="work-h">
-  <div class="wrap">
-    <span class="tag" data-rv>Portfolio</span>
-    <h2 class="giant" id="work-h" data-rv>Things<span>I've built</span></h2>
-    <ul class="wks">
-      <li data-rv>
-        <button type="button" class="wk" data-open="w-wis" data-holo="3" aria-haspopup="dialog">
-          <span class="wk-pv"><img src="PIC/work/wis-new.webp" alt="" width="1600" height="844" loading="lazy" decoding="async"/></span>
-          <span class="wk-tx">
-            <span class="wk-k">Internal tool · 2026</span>
-            <b class="wk-h">Work Item Studio<i>.</i></b>
-            <span class="wk-d">Requirement in, reviewed user stories out, published to Azure DevOps.</span>
-            <span class="wk-go">View details <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-          </span>
-        </button>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<dialog class="wd" id="w-wis" aria-labelledby="w-wis-h">
-  <button type="button" class="wd-x" data-close aria-label="Close">✕</button>
-  <div class="wd-in">
-    <div class="wd-t">
-      <span class="fk">Internal tool · 2026</span>
-      <h3 id="w-wis-h">Work Item<br/>Studio<b>.</b></h3>
-      <p>I paste a requirement. Claude drafts the user stories, I review and edit them, and the tool publishes them to Azure DevOps.</p>
-      <ol class="wd-steps">
-        <li><span><b>Paste</b> a requirement as text, an image or a Figma link.</span></li>
-        <li><span><b>Draft:</b> Claude writes backend and frontend stories with my BA skills.</span></li>
-        <li><span><b>Review:</b> I check and edit every story.</span></li>
-        <li><span><b>Publish</b> to Azure DevOps with the right fields filled in.</span></li>
-      </ol>
-      <p class="chips"><span>Claude Agent SDK</span><span>Azure DevOps</span><span>Obsidian</span><span>My BA skills</span></p>
-      <p class="fnote">Real screens. Client names and project data are blurred.</p>
-    </div>
-    <div class="wd-shots">
-      <figure><img src="PIC/work/wis-new.webp" alt="Work Item Studio, step 1: choose the project and the work item type" width="1600" height="844" loading="lazy" decoding="async"/><figcaption>1 · Pick the project and the work item type</figcaption></figure>
-      <figure><img src="PIC/work/wis-review.webp" alt="Work Item Studio, review step: open questions for the team and the drafted user story fields" width="1600" height="1000" loading="lazy" decoding="async"/><figcaption>4 · Review open questions and every field before publishing</figcaption></figure>
-    </div>
-  </div>
-</dialog>
 
 <section class="jx" id="journey" aria-labelledby="journey-h" data-holo="2">
   <div class="wrap">
@@ -757,21 +667,6 @@ section{position:relative}
       <div data-rv><dt>Documents &amp; design</dt><dd><p>Specs, flowcharts, user manuals and mockups.</p><p class="chips"><span>Figma</span><span>Canva AI</span><span>Report Builder</span><span>HTML · CSS · JS</span></p></dd></div>
       <div data-rv><dt>Languages</dt><dd><p>Thai native, English TOEIC 705.</p><p class="chips"><span>Empathy</span><span>Persuasion</span><span>Time management</span></p></dd></div>
     </dl>
-  </div>
-</section>
-
-<!-- Certificates: hidden for now. To show it: remove "hidden", fill one <tr> per certificate,
-     and add a .toc link + a quick-menu entry for #certs. -->
-<section class="certs" id="certs" aria-labelledby="certs-h" hidden>
-  <div class="wrap">
-    <span class="tag" data-rv>Certificates</span>
-    <h2 class="giant" id="certs-h" data-rv>Courses<span>&amp; certificates</span></h2>
-    <table class="pt">
-      <thead><tr><th scope="col">Certificate</th><th scope="col">Issuer</th><th scope="col">Year</th><th scope="col">Link</th></tr></thead>
-      <tbody>
-        <!-- <tr data-rv><td><b>NAME</b></td><td>ISSUER</td><td>YEAR</td><td><a class="lk" href="LINK" target="_blank" rel="noopener">View</a></td></tr> -->
-      </tbody>
-    </table>
   </div>
 </section>
 
@@ -1005,11 +900,6 @@ section{position:relative}
   if (reduce) { brief(); jobs.forEach(j => j.classList.add('lit')); }
   if (!reduce) { const tickAll = () => { par(); drawTrail(); storyPin(); closing(); fillWords(); requestAnimationFrame(tickAll); }; requestAnimationFrame(tickAll); }
 
-  // work cards: open the matching dialog; the page stays put underneath
-  $$('[data-open]').forEach(btn => { const d = document.getElementById(btn.dataset.open); if (!d) return;
-    btn.addEventListener('click', () => { lenis && lenis.stop(); d.showModal(); });
-    d.addEventListener('close', () => { lenis && lenis.start(); btn.focus(); });
-    d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); }); });
 
   // pointer: hero glow follows a little; the photo tilts toward the cursor
   if (!reduce && fine) {
@@ -1072,7 +962,7 @@ section{position:relative}
   const qm = $('#qm'), q = $('#qm-q'), list = $('#qm-list');
   const go = id => () => goId(id);
   const cmds = [
-    { l: 'Home', f: go('top') }, { l: 'Projects', f: go('clients') }, { l: 'Work', f: go('work') }, { l: 'Work Item Studio', f: () => $('[data-open="w-wis"]').click() }, { l: 'Journey', f: go('journey') },
+    { l: 'Home', f: go('top') }, { l: 'Projects', f: go('clients') }, { l: 'Journey', f: go('journey') },
     { l: 'How I work', f: go('toolkit') }, { l: 'AI workflow', f: go('ai') }, { l: 'Music: PALMY QME', f: go('off-the-clock') },
     { l: 'Contact', f: go('contact') },
     { l: 'Email Palmy', f: () => location.href = 'mailto:akarasiri.chao@outlook.com' },
